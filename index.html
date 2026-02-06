@@ -1,0 +1,816 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Abnormal Conditions & Infections in Pregnancy | HGAL Academy</title>
+    
+    <!-- Google Fonts: Merriweather for that premium textbook feel -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@300;400;700;900&display=swap" rel="stylesheet">
+
+    <style>
+        /* --- RESET & BASE STYLES --- */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: #121212; /* Deep Charcoal */
+            background-image: radial-gradient(circle at 50% 0%, #1e1e24 0%, #121212 80%);
+            color: #e0e0e0; /* Off-white for high contrast but soft eyes */
+            font-family: 'Merriweather', serif;
+            font-size: 26px; /* Requested size */
+            line-height: 1.8;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* --- SCROLL PROGRESS BAR --- */
+        #progress-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 6px;
+            background: rgba(255, 255, 255, 0.1);
+            z-index: 1000;
+        }
+
+        #progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, #4facfe 0%, #00f2fe 100%);
+            width: 0%;
+            transition: width 0.1s ease-out;
+            box-shadow: 0 0 10px rgba(0, 242, 254, 0.5);
+        }
+
+        /* --- LAYOUT CONTAINER --- */
+        .container {
+            max-width: 800px; /* Optimal reading width */
+            margin: 0 auto;
+            padding: 40px 20px 100px 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start; /* Left align text like a chat */
+        }
+
+        /* --- HEADER & LOGO --- */
+        header {
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            margin-bottom: 60px;
+            animation: fadeInDown 1.2s ease-out;
+        }
+
+        .logo {
+            max-width: 350px; /* Large visibility */
+            width: 100%;
+            height: auto;
+            filter: drop-shadow(0 0 15px rgba(255,255,255,0.1));
+        }
+
+        /* --- TYPOGRAPHY & TEXT FLOW --- */
+        h1, h2, h3 {
+            color: #ffffff;
+            font-weight: 900;
+            line-height: 1.3;
+            margin-top: 50px;
+            margin-bottom: 25px;
+            letter-spacing: -0.5px;
+        }
+
+        h1 {
+            font-size: 1.6em;
+            text-align: center;
+            color: #6dd5fa; /* Soft Blue Accent */
+        }
+
+        h2 {
+            font-size: 1.3em;
+            color: #ff9a9e; /* Soft Red/Pink Accent */
+            border-left: 5px solid #ff9a9e;
+            padding-left: 20px;
+        }
+
+        h3 {
+            font-size: 1.1em;
+            color: #a8edea; /* Soft Teal Accent */
+            margin-top: 40px;
+        }
+
+        p {
+            margin-bottom: 30px;
+            color: #cfcfcf;
+        }
+
+        strong {
+            color: #ffffff;
+            font-weight: 700;
+        }
+
+        /* Highlight classes for emphasis */
+        .highlight {
+            color: #fbc2eb; /* Soft Purple */
+            font-weight: 700;
+        }
+
+        .warning {
+            color: #ffcc00; /* Yellow */
+        }
+
+        /* Lists styled naturally within flow */
+        ul, ol {
+            margin-bottom: 30px;
+            padding-left: 20px;
+        }
+
+        li {
+            margin-bottom: 15px;
+            list-style-type: none; /* Custom bullets */
+            position: relative;
+        }
+
+        li::before {
+            content: "👉";
+            position: absolute;
+            left: -35px;
+            top: 2px;
+            font-size: 0.8em;
+        }
+        
+        /* Specific bullets for sub-lists if needed */
+        .sub-list li::before {
+             content: "🔹";
+        }
+
+        /* --- SCROLL ANIMATION (The "Pop" Effect) --- */
+        .reveal-text {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+
+        .reveal-text.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* --- VIP BUTTON SECTION --- */
+        .vip-section {
+            width: 100%;
+            margin-top: 40px;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .vip-text {
+            font-size: 0.9em;
+            color: #ffd700; /* Gold */
+            margin-bottom: 20px;
+            font-style: italic;
+        }
+
+        .vip-btn {
+            display: inline-block;
+            background: linear-gradient(45deg, #ff512f, #dd2476);
+            color: white;
+            padding: 20px 50px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 900;
+            font-size: 1.2em;
+            box-shadow: 0 10px 30px rgba(221, 36, 118, 0.4);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            animation: pulse 2s infinite;
+            border: 2px solid rgba(255,255,255,0.2);
+        }
+
+        .vip-btn:hover {
+            transform: scale(1.05) translateY(-5px);
+            box-shadow: 0 20px 40px rgba(221, 36, 118, 0.6);
+        }
+
+        /* --- ANIMATIONS --- */
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-50px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(221, 36, 118, 0.7); }
+            70% { box-shadow: 0 0 0 20px rgba(221, 36, 118, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(221, 36, 118, 0); }
+        }
+
+        /* --- MOBILE RESPONSIVENESS --- */
+        @media (max-width: 768px) {
+            body {
+                font-size: 20px; /* Slightly smaller for mobile screens */
+            }
+            
+            .logo {
+                width: 80%;
+            }
+
+            li::before {
+                left: -25px;
+            }
+            
+            h2 {
+                padding-left: 15px;
+                border-left-width: 3px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Scroll Progress Bar -->
+    <div id="progress-container">
+        <div id="progress-bar"></div>
+    </div>
+
+    <div class="container">
+        <!-- Logo Header -->
+        <header>
+            <img src="https://i.imgur.com/eP0BFrd.png" alt="HGAL Academy Logo" class="logo">
+        </header>
+
+        <!-- INTRO -->
+        <div class="reveal-text">
+            <h1>Abnormal Conditions in Pregnancy & Labour</h1>
+            <p>Hello! 👋 Welcome to today’s session. I'm going to walk you through some complications that can happen during pregnancy and labor. Don't worry, we are going to break this down step-by-step so it’s super easy to understand. Imagine I'm sitting right there with you explaining this.</p>
+            <p>Ready? Let’s dive in! 🚀</p>
+        </div>
+
+        <!-- CPD SECTION -->
+        <div class="reveal-text">
+            <h2>1. Cephalopelvic Disproportion (CPD)</h2>
+            <p>Let's start with a big term: <strong>Cephalopelvic Disproportion</strong>, or <strong>CPD</strong> for short. 🧠🦴</p>
+            <p>Think of it like this: Imagine trying to fit a large basketball through a slightly smaller hoop. It just won’t go through, right? That is essentially what CPD is.</p>
+            <p>It is a disparity (a mismatch) between the fetal head (the baby's head) and the maternal pelvis (the mother's hip bones). It means the specific baby's head is simply too big for that specific mother's pelvis to pass through.</p>
+        </div>
+
+        <div class="reveal-text">
+            <p><strong>Why does this happen?</strong> well, it could be one of three things:</p>
+            <ul>
+                <li>The mom has a <strong>contracted pelvis</strong> (too small) but the baby is normal-sized.</li>
+                <li>The mom has a normal pelvis, but she has a <strong>large baby</strong>.</li>
+                <li>Or a combination of both: A large baby <em>and</em> a contracted pelvis.</li>
+            </ul>
+        </div>
+
+        <div class="reveal-text">
+            <p>🛑 <strong>Important Rule:</strong> We cannot diagnose CPD before the <strong>36th week</strong> of pregnancy. Why? Because before 36 weeks, the baby's head is still too small to compare properly with the pelvis. It's only at week 36 that the fetus reaches its maximum size for us to check the fit.</p>
+        </div>
+
+        <div class="reveal-text">
+            <p>Now, let's talk about the severity. There are <strong>three degrees</strong> of disproportion:</p>
+            <p>1️⃣ <strong>Minor Degree:</strong> The head doesn't drop into the pelvis naturally, but it sits at the same level as the pubic bone (symphysis pubis). With good strong contractions, the head <em>might</em> be able to push through.</p>
+            <p>2️⃣ <strong>Moderate Degree:</strong> This is a tighter fit. The head cannot enter the pelvis and slightly overlaps the front of the pubic bone.</p>
+            <p>3️⃣ <strong>Major Degree:</strong> This is a complete mismatch. The head greatly overlaps the bone. There is no way it fits.</p>
+        </div>
+
+        <div class="reveal-text">
+            <p><strong>How do we spot this? (Diagnosis)</strong> 🕵️‍♀️</p>
+            <p>We should suspect CPD in short women having their first baby (primigravidae). Interestingly, it's rare in women who have given birth vaginally before to babies weighing more than 3.4kg.</p>
+            <p>Also, if you see a "pendulous abdomen" (the belly hangs way forward), suspect CPD.</p>
+            <p>If the head hasn't engaged (dropped) by 36 weeks in a Caucasian woman, it's a bad sign. However, in African women, the head might not engage until 40 weeks or even during labor! So, we use a <strong>head fitting test</strong> to check.</p>
+            <p>We can also use X-ray Pelvimetry at 38 weeks to see the bones clearly.</p>
+        </div>
+
+        <div class="reveal-text">
+            <p><strong>So, how do we manage it?</strong> 🏥</p>
+            <p>If it’s a <strong>Major</strong> or <strong>Moderate</strong> degree? We go straight to an Elective Caesarean Section (C-Section). It’s safer.</p>
+            <p>If it’s a <strong>Minor</strong> degree? We can try something called a <strong>Trial of Labour</strong>.</p>
+        </div>
+
+        <div class="reveal-text">
+            <p>🤰 <strong>What is a Trial of Labour?</strong></p>
+            <p>It’s exactly what it sounds like. We let the labor start to see if vaginal delivery is possible. BUT, strict rules apply:</p>
+            <ul>
+                <li>It must be done in a well-equipped hospital (ready for surgery just in case).</li>
+                <li>Success depends on strong contractions, the pelvic joints stretching ("give"), and the baby's head molding (changing shape slightly) to fit.</li>
+            </ul>
+            <p>We encourage the mom to walk around (ambulation) and stay upright to help gravity work. We record everything on a <strong>partogram</strong> and monitor the baby constantly.</p>
+            <p>If progress is slow, or if the mom or baby gets stressed? <strong>Stop immediately</strong> and do a C-Section.</p>
+        </div>
+
+        <div class="reveal-text">
+            <p>⚠️ <strong>Complications of CPD</strong> (If not managed well):</p>
+            <ul>
+                <li>Prolonged obstructed labour.</li>
+                <li>VVF or RVF (Fistulas - holes between the bladder/rectum and vagina).</li>
+                <li>Ruptured uterus (because the muscle thins out trying to push).</li>
+                <li>Birth asphyxia (baby not getting oxygen).</li>
+                <li>Brain damage to the baby.</li>
+                <li>Infection or respiratory distress.</li>
+            </ul>
+        </div>
+
+        <div class="reveal-text">
+            <p>Okay, let’s now move on to another condition regarding the uterus itself...</p>
+        </div>
+
+        <!-- RETROVERTED UTERUS SECTION -->
+        <div class="reveal-text">
+            <h2>2. Retroverted Gravid Uterus</h2>
+            <p>Normally, the uterus is <em>anteverted</em> and <em>anteflexed</em>. This is fancy talk for "leaning forward." Imagine it bowing politely. 🙇‍♀️</p>
+            <p>However, in a <strong>Retroverted Gravid Uterus</strong>, the uterus is tilted <strong>backwards</strong> while pregnant.</p>
+            <p>This happens in about 11% of early pregnancies (First Trimester). Usually, it causes a bit of bleeding or risk of abortion because the blood vessels get squished. But here is the good news: as the baby grows, the uterus usually pops up and corrects itself naturally! ✨</p>
+            <p>But... sometimes it gets stuck. This is called <strong>Incarceration</strong> (trapped). This happens rarely (1 in 30,000 pregnancies) where it fails to rise out of the pelvis by week 14.</p>
+        </div>
+
+        <div class="reveal-text">
+            <p><strong>Why does it happen? (Causes)</strong></p>
+            <ul>
+                <li>Congenital issues (born with a weirdly shaped pelvis).</li>
+                <li>Old scars (adhesions) in the pelvis.</li>
+                <li>Endometriosis, Fibroids, or Ovarian tumors.</li>
+            </ul>
+        </div>
+
+        <div class="reveal-text">
+            <p><strong>What does it feel like? (Signs & Symptoms)</strong></p>
+            <p>Since the growing uterus is trapped under the sacral bone (tailbone area), it causes pressure.</p>
+            <ul>
+                <li>Back pain and low tummy pain.</li>
+                <li>Feeling "full" in the pelvis.</li>
+                <li><strong>Urine trouble:</strong> Frequency, pain when peeing (dysuria), or "Paradoxical Incontinence" (leaking urine because the bladder is overflowing).</li>
+                <li>Constipation (because it presses on the rectum).</li>
+            </ul>
+            <p>When we examine the tummy, we can feel a full bladder, and it might be hard to hear the baby's heartbeat.</p>
+        </div>
+
+        <div class="reveal-text">
+            <p><strong>Management</strong> 🛠️</p>
+            <p>First, we must drain the urine! We use a catheter to empty the bladder. This creates space and might help the uterus float up naturally.</p>
+            <p>We try to get gravity to help. We ask the patient to lie in a special position—<strong>Sim’s lateral position</strong> or semi-prone.</p>
+            <p>If that doesn't work, the doctor might try to manually push it back into place while the patient is in the <strong>knee-chest position</strong> (on knees, chest down). This is usually done under anesthesia.</p>
+            <p>Sometimes, a device called a <strong>Hodge pessary</strong> is inserted for 6-8 weeks to hold it in place.</p>
+        </div>
+
+        <div class="reveal-text">
+            <p>Next, let's look briefly at the breasts...</p>
+        </div>
+
+        <!-- BREAST CONDITIONS -->
+        <div class="reveal-text">
+            <h2>3. Breast Conditions</h2>
+            <p>Specifically, <strong>Inverted and Flat Nipples</strong>.</p>
+            <p>Normally nipples poke out, right? But for some women, they are flat or actually tuck inward (inverted). This makes breastfeeding really tough because the baby can't grab onto anything! 🍼</p>
+            <p><strong>The Fix:</strong> We use something called <strong>Plastic Woolwich Shells</strong>. The mom wears these over the nipple starting from the 34th week. They gently force the nipple to protrude.</p>
+        </div>
+
+        <div class="reveal-text">
+            <p>At this point, it’s important to consider a very serious condition dealing with nausea...</p>
+        </div>
+
+        <!-- HYPEREMESIS GRAVIDARUM -->
+        <div class="reveal-text">
+            <h2>4. Hyperemesis Gravidarum</h2>
+            <p>You’ve heard of "Morning Sickness," right? Well, this is morning sickness on steroids. 🤢</p>
+            <p><strong>Definition:</strong> This is excessive, severe vomiting in the first trimester (before 20 weeks). It becomes dangerous when the woman vomits all day long until her stomach is empty, sometimes even throwing up bile.</p>
+            <p>It’s bad because it leads to:</p>
+            <ul>
+                <li>Severe Dehydration 🥤❌</li>
+                <li>Electrolyte Imbalance (salts in blood go haywire)</li>
+                <li>Weight loss & Starvation (Anorexia)</li>
+                <li>Metabolic disturbance</li>
+            </ul>
+        </div>
+
+        <div class="reveal-text">
+            <p><strong>What causes it?</strong> 🤷‍♀️</p>
+            <p>Honestly? We don't know the exact cause (unknown). But we know some triggers:</p>
+            <ul>
+                <li><strong>Psychological:</strong> Unwanted pregnancy, or seeking attention/sympathy. It’s seen more in nervous, educated women.</li>
+                <li><strong>Hormones:</strong> High levels of Estrogen and HCG. Also, Progestin relaxes the stomach valve, letting food come back up.</li>
+                <li><strong>Other conditions:</strong> Twins (Multiple pregnancy), Molar pregnancy (Hydatidiform mole), or infections like Hepatitis.</li>
+            </ul>
+        </div>
+
+        <div class="reveal-text">
+            <p><strong>Signs & Symptoms (What to look for)</strong></p>
+            <p>The woman will look miserable and weak (apathetic). She will be dehydrated with dry skin and sunken eyes. Her pulse will be fast, but blood pressure low (Hypotension).</p>
+            <p>Her breath might smell fruity (like acetone/nail polish remover) because her body is starving. Her urine will be dark, scanty (very little), and contain acetone.</p>
+            <p>⚠️ <strong>Danger:</strong> If untreated, this can lead to jaundice, coma, and even death.</p>
+        </div>
+
+        <div class="reveal-text">
+            <p><strong>Medical Management (Doctors)</strong> 🩺</p>
+            <p>This is serious. Admit her to the hospital immediately!</p>
+            <ol>
+                <li>Rule out other causes (like UTI or Hepatitis).</li>
+                <li><strong>Rehydrate!</strong> Give IV fluids to fix the dehydration and electrolyte balance.</li>
+                <li><strong>Stop Oral Food:</strong> We stop her from eating or drinking for 24 hours to let the stomach rest.</li>
+                <li><strong>Drugs:</strong> Give anti-vomiting meds (Antiemetics) like Largactil (25mg) or Avomine (25mg)—but carefully! We also give Multivitamins and Iron.</li>
+                <li>Keep strict records of fluids in and vomit out.</li>
+            </ol>
+        </div>
+
+        <div class="reveal-text">
+            <p><strong>Nursing Management (Midwives/Nurses)</strong> 👩‍⚕️</p>
+            <p>The patient is usually feeling very sorry for herself. As a nurse, you need to show love, understanding, and empathy. Be kind but firm.</p>
+            <ul>
+                <li>Ensure complete bed rest and help with baths.</li>
+                <li>Test urine daily for protein and acetone.</li>
+                <li>Monitor vital signs (Pulse, BP) closely.</li>
+                <li>Weigh her every other day.</li>
+                <li>Involve the husband in her care! 💑</li>
+            </ul>
+            <p><strong>Re-introducing Food:</strong> If she hasn't vomited for 24 hours, start oral food slowly. Give small, attractive meals. Avoid oily/fried stuff. Fruit juice is great!</p>
+        </div>
+
+        <div class="reveal-text">
+            <p>Now, pregnancy isn't just a physical journey; it's a mental one too. Let's move on to...</p>
+        </div>
+
+        <!-- PSYCHOSIS IN PREGNANCY -->
+        <div class="reveal-text">
+            <h2>5. Psychosis in Pregnancy</h2>
+            <p>Childbirth is a huge psychological milestone. For most mature parents, they grow emotionally during the process by using adaptive mechanisms to cope. They adjust and evolve. 🌱</p>
+            <p>However, a <strong>psychotic or potentially psychotic individual</strong> lacks this "resilient psyche" needed to handle either the pregnancy itself or the presence of a child afterward.</p>
+            <p><strong>Why?</strong> While we don't have a perfect definition yet, we believe hormonal changes play a significant role here.</p>
+        </div>
+
+        <div class="reveal-text">
+            <p><strong>Management & Prognosis</strong> 🏥</p>
+            <p>In cases of serious, recurrent psychosis, a therapeutic abortion might be warranted (justified) for the safety of the mother.</p>
+            <p>For treatment, the following are essential:</p>
+            <ul>
+                <li>Hospitalization.</li>
+                <li>Temporary separation of the mother from the infant (if the baby has been delivered) for safety.</li>
+                <li>Electroshock therapy.</li>
+                <li>Psychotherapy (talking therapy).</li>
+            </ul>
+            <p><strong>Will she get better?</strong> The prognosis (outlook) cannot be generalized. It must be determined on an individual patient basis. Some recover well, others struggle.</p>
+            <p><strong>Is the baby safe?</strong> Although people suggest hereditary tendencies (it running in families), there is no convincing evidence that the infant is directly affected by the maternal psychosis itself.</p>
+        </div>
+
+        <div class="reveal-text">
+            <p>Now that we've covered medical and psychological conditions, let's look at how society and culture impact health...</p>
+        </div>
+
+        <!-- HARMFUL PRACTICES SECTION -->
+        <div class="reveal-text">
+            <h2>6. Harmful and Traditional Practices against Women and Children</h2>
+            <p><strong>Introduction:</strong> Harmful practices are things we do that are injurious (damaging) to specific groups within the community. These practices have deep roots in ancient traditions, culture, and religion, handed down verbally from generation to generation. Unfortunately, most of them are detrimental to the health, psychological, and social wellbeing of women and the girl child.</p>
+            <p>But first, what is <strong>Tradition</strong>? 📜</p>
+            <p>Traditions are customs, beliefs, and values of a community that govern behavior. They are "learnt habits" passed down. People stick to them because they believe they are the "right thing to do."</p>
+        </div>
+
+        <div class="reveal-text">
+            <p><strong>Classification of Traditional Practices</strong></p>
+            <p>Not all traditions are bad! We can split them into three groups:</p>
+            
+            <p>✅ <strong>Beneficial (The Good):</strong></p>
+            <ul>
+                <li>Continuous breastfeeding for 2 years.</li>
+                <li>40 days rest after delivery (allows mom to heal).</li>
+            </ul>
+
+            <p>❌ <strong>Harmful (The Bad):</strong></p>
+            <ul>
+                <li>Female Genital Cutting (FGC).</li>
+                <li>Child marriage.</li>
+                <li>Women not being allowed to make decisions to seek medical care.</li>
+                <li>Son preference (valuing boys over girls).</li>
+                <li>Force feeding.</li>
+                <li>Food taboos for children and pregnant women (denying them nutritious food).</li>
+                <li>Gender-based violence.</li>
+            </ul>
+
+            <p>😐 <strong>Neutral (Neither good nor bad):</strong></p>
+            <ul>
+                <li>Wearing charms around the neck/waist to ward off evil spirits.</li>
+                <li>Putting a piece of wool on a baby’s head to stop hiccups.</li>
+            </ul>
+        </div>
+
+        <div class="reveal-text">
+            <p><strong>Groups of Harmful Practices</strong></p>
+            <p>We can group these harmful acts into three categories:</p>
+            <ol>
+                <li><strong>Nutrition Related:</strong> E.g., Taboos that stop women from eating certain foods during pregnancy or childhood.</li>
+                <li><strong>Reproductive Health Related:</strong> E.g., Harmful delivery practices, child marriage, teenage pregnancy, and FGC.</li>
+                <li><strong>Fundamental Human Rights Related:</strong> E.g., Denying girls education, preferring males, widowhood rites (mistreating widows), inheritance issues, and violence.</li>
+            </ol>
+        </div>
+
+        <div class="reveal-text">
+            <p><strong>Consequences (The result of these practices)</strong> ⚠️</p>
+            <p><strong>Female Genital Cutting (FGC):</strong></p>
+            <ul class="sub-list">
+                <li><em>Short term:</em> Pain, bleeding, and shock.</li>
+                <li><em>Long term:</em> Infertility, difficult labor, and haematocolpos (blood trapped in the vagina).</li>
+            </ul>
+            
+            <p><strong>Child Marriage & Teenage Pregnancy:</strong> Makes the girl vulnerable to eclampsia (seizures), obstructed labor, and VVF/RVF (those fistulas we mentioned earlier).</p>
+            
+            <p><strong>Harmful Delivery Practices:</strong> Can expose the woman to Hepatitis B and HIV/AIDS (due to unsterile instruments), infections, exhaustion, recurrent UTIs, and even burns.</p>
+            
+            <p><strong>Nutritional Taboos:</strong> Can result in the mother being underweight, anemic, or lacking vitamins/minerals. The child can suffer low birth weight, growth retardation, and learning difficulties.</p>
+            
+            <p><strong>Domestic Violence:</strong> Can result in bruises, fractures, burns, loss of body parts (like an eye), and mental illness.</p>
+
+            <p><strong>Contributory Factors:</strong> Poverty, low level of education, religious misconceptions, social injustice, and inadequate policies all fuel these practices.</p>
+        </div>
+
+        <div class="reveal-text">
+            <p><strong>Strategies to Fix This:</strong> We need Advocacy, Awareness, and Networking.</p>
+            <p><strong>Steps to Eradicate:</strong></p>
+            <ul>
+                <li>Identify the target audience (Opinion leaders, policy makers, men, and market women).</li>
+                <li>Educate the community using materials that are culturally acceptable to them.</li>
+            </ul>
+        </div>
+
+        <div class="reveal-text">
+            <p>Let's zoom in on one specific harmful practice that is very common...</p>
+        </div>
+
+        <!-- DOMESTIC VIOLENCE SECTION -->
+        <div class="reveal-text">
+            <h2>7. Domestic Violence</h2>
+            <p><strong>Definition:</strong> This is the collective methods used to exert <strong>power and control</strong> by one individual over another in an adult domestic or intimate relationship.</p>
+            <p>While women in heterosexual relationships experience more violence, homosexual partners suffer violence too. Worldwide, at least <strong>1 in every 3 women</strong> is a victim of violence or sexual coercion at some point in her life. 💔</p>
+        </div>
+
+        <div class="reveal-text">
+            <p><strong>Types of Domestic Violence:</strong></p>
+            <ul>
+                <li><strong>Verbal Attacks:</strong> Insults, intimidation, threats, emotional abuse, social isolation, economic deprivation (starving them of money), intellectual derision (mocking their intelligence), ridicule, and stalking.</li>
+                <li><strong>Physical Attacks:</strong> Slapping, kicking, shoving, punching, torture, attacking with objects/weapons, and sexual assault.</li>
+            </ul>
+            <p>Note: Women who are physically abused often suffer psychological and emotional abuse as well.</p>
+        </div>
+
+        <div class="reveal-text">
+            <p><strong>Who is the Victim? (Characteristics of Battered Women)</strong> 🙍‍♀️</p>
+            <ul>
+                <li>They often hold traditional views of sex roles (believing they should be submissive, passive, and dependent).</li>
+                <li>Some experienced violence in childhood from their own parents.</li>
+                <li>Often full-time housewives with no work outside the home.</li>
+                <li>Isolated from family/friends and totally dependent on partners for money and emotions.</li>
+                <li>They tend to accept the blame—many believe the batterer's insults.</li>
+                <li>Low self-esteem reinforces the belief that they "deserve" the beating.</li>
+                <li>They feel guilty, fearful, and depressed with low problem-solving ability.</li>
+                <li>They may lack support from their religious community or family.</li>
+            </ul>
+        </div>
+
+        <div class="reveal-text">
+            <p><strong>Who is the Abuser? (Characteristics of Batterers)</strong> 🙎‍♂️</p>
+            <ul>
+                <li>They come from all backgrounds.</li>
+                <li>They often feel insecure, socio-economically inferior, powerless, and helpless—which conflicts with their assumption of "male supremacy."</li>
+                <li>They are emotionally immature and aggressive, projecting their feelings of inadequacy through violence.</li>
+                <li>They lack respect for women in general.</li>
+                <li>Many come from homes where their own mothers were abused or were abused themselves as children.</li>
+            </ul>
+        </div>
+
+        <div class="reveal-text">
+            <p><strong>Why does it happen? (Reasons in Nigeria)</strong></p>
+            <p>Patriarchy allows men to feel they have control over women and their property. Reasons given often include:</p>
+            <ul>
+                <li>Refusal to respect the husband or abusing the husband.</li>
+                <li>Insufficient food allowance.</li>
+                <li>Refusal to have sex.</li>
+                <li>Disrespect to in-laws.</li>
+                <li>Extra-marital affairs.</li>
+                <li>Inability to cater for the home.</li>
+            </ul>
+            <p><strong>Injuries Instilled:</strong> Facial bruises, cuts in the mouth, loss of teeth, and even severance (cutting off) of the hand.</p>
+        </div>
+
+        <div class="reveal-text">
+            <p><strong>Nursing Management (How we help)</strong> 👩‍⚕️🤝</p>
+            <p><strong>1. Screening:</strong> We must screen women to identify those being abused. This is done <strong>privately</strong>.</p>
+            <p><strong>2. Attitude:</strong> Never be judgmental. Create a warm, caring climate conducive to sharing. Encourage her to pour her mind out about the injuries.</p>
+            <p><strong>3. Empowerment:</strong> Help the woman realize her problem and form a realistic idea of how to eliminate these problems.</p>
+            
+            <p><strong>Specific Care Steps:</strong></p>
+            <ul>
+                <li>Medical treatment for injuries. 🏥</li>
+                <li>Temporary shelter to provide safety for her and her children. 🏠</li>
+                <li>Counseling to raise her self-esteem. 🗣️</li>
+                <li>Legal assistance for restraining orders, protection, or prosecution. ⚖️</li>
+                <li>Financial assistance for food, shelter, and clothing. 💰</li>
+                <li>Job training and employment counseling for empowerment. 💼</li>
+                <li>Ongoing support group counseling (social welfare).</li>
+                <li>Try to reduce her anxiety and assist her in regaining a feeling of control over her life.</li>
+            </ul>
+        </div>
+        
+        <div class="reveal-text">
+            <p>Now, we need to shift gears to a very important topic regarding infections that can affect pregnancy. This is crucial for keeping both mom and baby safe.</p>
+        </div>
+
+        <!-- SEXUALLY TRANSMITTED DISEASES (Gonorrhea) -->
+        <div class="reveal-text">
+            <h2>8. Sexually Transmitted Diseases: Gonorrhea</h2>
+            <p>If left untreated, Gonorrhea will give rise to much ill-health and pelvic discomforts. It’s a serious issue.</p>
+            
+            <h3>Signs and Symptoms</h3>
+            <ul>
+                <li><strong>Discharge:</strong> Profuse, purulent (meaning thick, pus-like) discharge.</li>
+                <li><strong>Pain:</strong> Pain and frequency of micturition (needing to pee often and it hurting).</li>
+                <li><strong>Vaginitis:</strong> This is infection of the Skene's gland, Bartholin's gland, and cervical glands.</li>
+            </ul>
+            <p>🔬 <strong>Diagnosis:</strong> On microscopical examination, the "Gonococcus" bacteria may be found.</p>
+            
+            <p>💊 <strong>Treatment:</strong> We use the <strong>Penicillin</strong> group of drugs.</p>
+
+            <p><strong>Nursing Care (Crucial Steps)</strong> 👩‍⚕️</p>
+            <ul>
+                <li>Hands must be carefully washed after the treatment is given.</li>
+                <li><strong>Gloves should be worn</strong>, especially if there is any cut or abrasion on your hand.</li>
+                <li>Toilet requisites (items) must be kept separate and sterilized carefully after the patient is discharged.</li>
+            </ul>
+            
+            <p><strong>Baby Care (Ophthalmia Neonatorum Prevention):</strong></p>
+            <ul>
+                <li>The eyes of the newborn must be <strong>carefully wiped before opening</strong>.</li>
+                <li>Prophylactic drops can be instilled into the eyes.</li>
+                <li>When bathing the baby, prevent water from the head or face from entering the eyes.</li>
+            </ul>
+
+            <p>⚠️ <strong>Complications:</strong></p>
+            <ul>
+                <li><strong>To the Mother:</strong> Salpingitis (infection of tubes), ectopic gestation (pregnancy outside uterus), and sterility (unable to have kids).</li>
+                <li><strong>For the Baby:</strong> Ophthalmia neonatorum (severe eye infection).</li>
+            </ul>
+        </div>
+
+        <!-- SYPHILIS -->
+        <div class="reveal-text">
+            <h2>9. Syphilis</h2>
+            <p>Syphilis is another dangerous infection. Let's look at what happens if we <strong>don't</strong> treat it.</p>
+            
+            <p><strong>Effect of Untreated Syphilis on Pregnancy:</strong></p>
+            <ul>
+                <li>Sterility.</li>
+                <li>Abortion (miscarriage) may occur after the 20th week.</li>
+                <li>Premature labour.</li>
+                <li>Intrauterine death (baby dies inside).</li>
+                <li>Congenital syphilis of the baby (baby born with it).</li>
+            </ul>
+
+            <p><strong>Treatment & Prevention</strong></p>
+            <p>We do a prophylactic routine blood test for all pregnant women. Specifically, the <strong>Wasserman and Khan</strong> tests. 🩸</p>
+            <p>Early treatment of the infected person prevents congenital syphilis. We use <strong>Penicillin therapy</strong>. Even if treatment starts after the 28th week, the result is still good!</p>
+
+            <p><strong>Nursing Care:</strong></p>
+            <ul>
+                <li>If infected lesions (sores) are present, use <strong>Barrier Nursing</strong> to protect other patients.</li>
+                <li>After birth, the mother must attend the clinic for repeated check-ups for three months.</li>
+                <li>If treatment was adequate and the Khan test is negative, no further treatment is needed.</li>
+            </ul>
+
+            <h3>Congenital Syphilis (The Baby)</h3>
+            <p>Babies are rarely born with active syphilis now, but signs to watch for:</p>
+            <ul>
+                <li>Skin lesions on the <strong>palms of the hands</strong> and <strong>soles of the feet</strong> at birth.</li>
+                <li><strong>"Snuffles"</strong> (noisy breathing) at about 4 weeks.</li>
+                <li>Hoarse cry.</li>
+                <li>Fissures (cracks) at the center of the lips, angles of the mouth, and around the anus.</li>
+                <li>Sore buttocks.</li>
+                <li><strong>Saddle nose</strong> (collapsed bridge of nose) at about 12 months.</li>
+            </ul>
+
+            <p><strong>Management for the Baby:</strong></p>
+            <ol>
+                <li>Prevent it by recognizing the mother's condition early!</li>
+                <li>Treat the mother early in pregnancy.</li>
+                <li>Isolate the baby and give intensive Penicillin therapy.</li>
+                <li>The baby must have a Wasserman test every 3 months for 2 years.</li>
+            </ol>
+        </div>
+
+        <!-- HIV -->
+        <div class="reveal-text">
+            <h2>10. Human Immunodeficiency Virus (HIV)</h2>
+            <p>Recent studies show an increasing number of women of child-bearing age are infected with HIV. 🦠</p>
+            <p><strong>The Risk:</strong> 30% to 40% of these women will transmit the infection to their infants <em>in utero</em> (in the womb) or during the perinatal period.</p>
+            <p>Sadly, there is no known cure for pregnant women with AIDS. The outcome is often poor. <strong>25% to 40% of infected infants will die before their second birthday.</strong></p>
+            
+            <p><strong>Who is at risk?</strong></p>
+            <ul>
+                <li>Sexual partners of men with AIDS.</li>
+                <li>Intravenous drug abusers.</li>
+                <li>Recipients of blood transfusions.</li>
+                <li>Women from tropical countries of Africa and Asia.</li>
+            </ul>
+            
+            <p><strong>Recommendation:</strong> All these women should be screened in pregnancy. If found to be <strong>seropositive</strong>, early treatment and care can commence before she carries the pregnancy to term. Long-term follow-up is needed, as antiviral treatment may be beneficial if started in infancy.</p>
+        </div>
+
+        <!-- NON-VENEREAL VAGINAL INFECTIONS -->
+        <div class="reveal-text">
+            <h2>11. Non-venereal Vaginal Infections</h2>
+            <p>Not all infections are sexually transmitted! Sometimes, the normal acid medium of the vagina is altered during pregnancy, allowing common organisms to grow. 📉📈</p>
+
+            <h3>A. Leucorrhoea</h3>
+            <p>This is a white, creamy discharge. It is simply excessive discharge from the cervical gland. <strong>It is normal.</strong> If there is no irritation, it requires no treatment.</p>
+
+            <h3>B. Trichomonas Vaginalis</h3>
+            <p>This involves an <strong>offensive, purulent discharge</strong> that is <strong>greenish-yellow</strong> in color. It causes soreness and extreme irritation to the vulva. The causative organism is a protozoa called <em>Trichomonas vaginalis</em> (seen under a microscope in fresh discharge). It loves to grow in a less acid medium.</p>
+            <p><strong>Treatment:</strong></p>
+            <ul>
+                <li>Clean and dry the vagina with a swab.</li>
+                <li>Apply <strong>Gentian-violet</strong>.</li>
+                <li>Use <strong>Metronidazole gel</strong> or <strong>tablet Cotrimazole pessaries</strong> daily for 7 days.</li>
+            </ul>
+
+            <h3>C. Vaginal Thrush</h3>
+            <p>This is a fungal infection caused by <strong>Monilia albicans</strong> (Yeast). It grows on acid, moist mucus surfaces. Common sites are the vagina of pregnant women and the mouth of newborn babies.</p>
+            <p><strong>Signs:</strong> Soreness, intense itching, and profuse white or yellow discharge with "patches" of fungus on the wall.</p>
+            <p><strong>Treatment:</strong> Swab the vagina and vulva dry. Paint with an aqueous solution of <strong>Gentian Violet (1%)</strong> 2 or 3 times a day.</p>
+
+            <h3>D. Vulva Warts</h3>
+            <p>These may occur and are <strong>not</strong> due to syphilis or gonorrhea. They are thought to be caused by a viral infection, vaginal discharge, and lack of cleanliness.</p>
+            <p><strong>Treatment:</strong></p>
+            <ul>
+                <li>Clean with soap and water. 🧼</li>
+                <li>Small warts: Touch with <strong>Collodion Salicylate</strong>.</li>
+                <li>Extensive warts: Remove by electric cautery under local anesthesia.</li>
+            </ul>
+        </div>
+
+        <!-- OTHER ACUTE INFECTIONS -->
+        <div class="reveal-text">
+            <h2>12. Other Acute Infections</h2>
+            <p>Diseases that pre-exist or occur during pregnancy don't just stay separate; they can affect the pregnancy adversely, and pregnancy can make the disease worse. Sometimes, they prove fatal to the mother.</p>
+            
+            <p><strong>1. Typhoid, Pneumonia, Dysentery, Malaria:</strong> These febrile (fever) conditions may terminate the pregnancy. In some cases, toxins cross the placental barrier, resulting in the death of the fetus.</p>
+            
+            <p><strong>2. Virus Infections:</strong> Rubella, Measles, Poliomyelitis, Influenza, Chickenpox, Smallpox, and Whooping Cough.</p>
+            
+            <p><strong>3. Pyelitis:</strong> Though not common, it affects pregnancy. The <strong>ureters</strong> (tubes from kidney to bladder) are very close to the intestines, leading to <em>E. Coli</em> infection. It is most common between the 16th to 24th week.</p>
+            <p><strong>Causes:</strong> <em>E. coli</em>, <em>Streptococcus</em>, and <em>Staphylococcus</em>.</p>
+            <p><strong>Signs & Symptoms:</strong></p>
+            <ul>
+                <li>Pain in the loin (lower back/side).</li>
+                <li>Headache, nausea, vomiting.</li>
+                <li>Painful and frequent micturition (peeing).</li>
+                <li>Severe cases: Pyrexia (Fever) of 38.9°C or more with rigor (shivering).</li>
+            </ul>
+            <p><strong>Investigations:</strong> Urine analysis will discover the organism. The urine is acid in reaction and has a <strong>fishy smell</strong>. We use broad-spectrum antibiotics based on sensitivity tests.</p>
+        </div>
+
+        <div class="reveal-text">
+            <p>And that brings us to the end of our journey through these conditions. You have done incredibly well to digest all this information! 🌟</p>
+        </div>
+
+        <!-- VIP SECTION (CONTINUOUS) -->
+        <div class="reveal-text vip-section">
+            <p class="vip-text">Join our VIP if you're yet to, for more study materials and other bonuses (worth #115,000).</p>
+            <p class="vip-text">For more details click below</p>
+            <p style="font-size: 2em; margin-bottom: 10px;">👇</p>
+            <a href="https://tinyurl.com/2dbtvx2b" target="_blank" class="vip-btn">Click Here</a>
+        </div>
+
+    </div> <!-- End Container -->
+
+    <script>
+        // --- SCROLL PROGRESS BAR LOGIC ---
+        window.onscroll = function() {
+            let winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+            let height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            let scrolled = (winScroll / height) * 100;
+            document.getElementById("progress-bar").style.width = scrolled + "%";
+        };
+
+        // --- ANIMATION ON SCROLL LOGIC ---
+        // Uses Intersection Observer to "pop" text as it comes into view
+        const observerOptions = {
+            root: null,
+            rootMargin: '0px',
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                    // Optional: Stop observing once revealed if you don't want it to re-animate
+                    // observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        const elements = document.querySelectorAll('.reveal-text');
+        elements.forEach(el => observer.observe(el));
+    </script>
+
+</body>
+              </html>
